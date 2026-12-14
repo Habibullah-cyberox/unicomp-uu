@@ -1,0 +1,517 @@
+### UniComp API Test Collection
+### Usage: VS Code REST Client or Thunder Client
+### Base URL: http://localhost:3000/api
+
+@baseUrl = http://localhost:3000/api
+
+# ============================================================
+# AUTH
+# ============================================================
+
+### Register Student
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Student",
+  "email": "test.student@uttara.edu.bd",
+  "password": "Password123",
+  "role": "buyer",
+  "university_id": "UU20240001",
+  "department": "Computer Science & Engineering",
+  "phone": "01712345678"
+}
+
+### Register Seller
+POST {{baseUrl}}/auth/register-seller
+Content-Type: application/json
+
+{
+  "name": "Test Seller",
+  "email": "test.seller@uttara.edu.bd",
+  "password": "Password123",
+  "store_name": "Test Store",
+  "bio": "Best products on campus",
+  "main_category_id": 2
+}
+
+### Login as Student
+# @name loginStudent
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test.student@uttara.edu.bd",
+  "password": "Password123",
+  "role": "buyer"
+}
+
+### Login as Seller
+# @name loginSeller
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test.seller@uttara.edu.bd",
+  "password": "Password123",
+  "role": "seller"
+}
+
+### Login with wrong role (should fail)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test.student@uttara.edu.bd",
+  "password": "Password123",
+  "role": "seller"
+}
+
+### Get Current User
+GET {{baseUrl}}/auth/me
+
+### Refresh Token
+GET {{baseUrl}}/auth/refresh
+
+### Logout
+POST {{baseUrl}}/auth/logout
+
+# ============================================================
+# FORGOT PASSWORD FLOW
+# ============================================================
+
+### Request Reset Code (always returns 200)
+POST {{baseUrl}}/auth/forgot
+Content-Type: application/json
+
+{
+  "email": "test.student@uttara.edu.bd"
+}
+
+### Verify Code (check console for code in dev mode)
+POST {{baseUrl}}/auth/verify-code
+Content-Type: application/json
+
+{
+  "email": "test.student@uttara.edu.bd",
+  "code": "123456"
+}
+
+### Reset Password (use resetToken from verify-code)
+POST {{baseUrl}}/auth/reset
+Content-Type: application/json
+
+{
+  "resetToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "password": "NewPassword123"
+}
+
+### Change Password (auth required)
+POST {{baseUrl}}/auth/change-password
+Content-Type: application/json
+
+{
+  "currentPassword": "Password123",
+  "newPassword": "NewPassword456"
+}
+
+# ============================================================
+# CATEGORIES
+# ============================================================
+
+### List Categories
+GET {{baseUrl}}/categories
+
+# ============================================================
+# PRODUCTS
+# ============================================================
+
+### List Products with filters
+GET {{baseUrl}}/products?page=1&limit=20&q=laptop&category=2&minPrice=1000&maxPrice=50000&sort=newest
+
+### Get Product by Slug
+GET {{baseUrl}}/products/hp-pavilion-laptop
+
+# ============================================================
+# CART (requires auth)
+# ============================================================
+
+### Get Cart
+GET {{baseUrl}}/cart
+
+### Add to Cart
+POST {{baseUrl}}/cart
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "qty": 1
+}
+
+### Update Cart Item
+PATCH {{baseUrl}}/cart/1
+Content-Type: application/json
+
+{
+  "qty": 2
+}
+
+### Remove from Cart
+DELETE {{baseUrl}}/cart/1
+
+### Clear Cart
+DELETE {{baseUrl}}/cart
+
+### Merge Guest Cart (on login)
+POST {{baseUrl}}/cart/merge
+Content-Type: application/json
+
+{
+  "items": [
+    {"productId": 1, "qty": 2},
+    {"productId": 2, "qty": 1}
+  ]
+}
+
+# ============================================================
+# WISHLIST (requires auth)
+# ============================================================
+
+### Get Wishlist
+GET {{baseUrl}}/wishlist
+
+### Add to Wishlist
+POST {{baseUrl}}/wishlist/1
+
+### Remove from Wishlist
+DELETE {{baseUrl}}/wishlist/1
+
+# ============================================================
+# ADDRESSES (requires auth)
+# ============================================================
+
+### List Addresses
+GET {{baseUrl}}/addresses
+
+### Create Address
+POST {{baseUrl}}/addresses
+Content-Type: application/json
+
+{
+  "label": "Home",
+  "full_name": "Test Student",
+  "phone": "01712345678",
+  "line1": "House 12, Road 4, Sector 7",
+  "campus_point": "Uttara University",
+  "city": "Dhaka",
+  "is_default": true
+}
+
+### Update Address
+PUT {{baseUrl}}/addresses/1
+Content-Type: application/json
+
+{
+  "label": "Home Updated",
+  "is_default": true
+}
+
+### Set Default
+PATCH {{baseUrl}}/addresses/1/default
+
+### Delete Address
+DELETE {{baseUrl}}/addresses/1
+
+# ============================================================
+# ORDERS (requires auth)
+# ============================================================
+
+### Create Order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "addressId": 1,
+  "deliveryMethod": "Campus to Campus Delivery",
+  "paymentMethod": "bkash",
+  "notes": "Please deliver to library gate"
+}
+
+### List Orders
+GET {{baseUrl}}/orders?page=1&limit=10
+
+### Get Order
+GET {{baseUrl}}/orders/1
+
+### Cancel Order
+POST {{baseUrl}}/orders/1/cancel
+
+# ============================================================
+# REVIEWS (requires buyer auth)
+# ============================================================
+
+### List Product Reviews
+GET {{baseUrl}}/products/1/reviews?page=1&limit=20
+
+### Create Review (must have delivered order)
+POST {{baseUrl}}/reviews
+Content-Type: application/json
+
+{
+  "product_id": 1,
+  "order_id": 1,
+  "rating": 5,
+  "title": "Great product!",
+  "body": "Exactly as described, fast delivery."
+}
+
+# ============================================================
+# MESSAGES (requires auth)
+# ============================================================
+
+### List Conversations
+GET {{baseUrl}}/conversations
+
+### Create Conversation
+POST {{baseUrl}}/conversations
+Content-Type: application/json
+
+{
+  "seller_id": 2,
+  "product_id": 1
+}
+
+### Get Messages (polling)
+GET {{baseUrl}}/conversations/1/messages?after=2024-01-01T00:00:00Z
+
+### Send Message
+POST {{baseUrl}}/conversations/1/messages
+Content-Type: application/json
+
+{
+  "body": "Hello, is this still available?"
+}
+
+# ============================================================
+# NOTIFICATIONS (requires auth)
+# ============================================================
+
+### List Notifications
+GET {{baseUrl}}/notifications
+
+### Mark as Read
+PATCH {{baseUrl}}/notifications/1/read
+
+### Mark All as Read
+PATCH {{baseUrl}}/notifications/read-all
+
+# ============================================================
+# SUPPORT TICKETS (requires auth)
+# ============================================================
+
+### List Tickets
+GET {{baseUrl}}/tickets
+
+### Create Ticket
+POST {{baseUrl}}/tickets
+Content-Type: application/json
+
+{
+  "subject": "Order issue",
+  "category": "delivery",
+  "priority": "high",
+  "body": "My order hasn't arrived yet."
+}
+
+### Get Ticket with Replies
+GET {{baseUrl}}/tickets/1
+
+### Reply to Ticket
+POST {{baseUrl}}/tickets/1/replies
+Content-Type: application/json
+
+{
+  "body": "I'll check on this for you."
+}
+
+# ============================================================
+# SELLER (requires seller auth + approved)
+# ============================================================
+
+### Seller Overview
+GET {{baseUrl}}/seller/overview
+
+### Seller Products
+GET {{baseUrl}}/seller/products?page=1&limit=20&status=active
+
+### Get Product
+GET {{baseUrl}}/seller/products/1
+
+### Update Product
+PUT {{baseUrl}}/seller/products/1
+Content-Type: application/json
+
+{
+  "name": "Updated Name",
+  "price": 50000,
+  "stock": 5
+}
+
+### Seller Orders
+GET {{baseUrl}}/seller/orders?page=1&limit=20&status=pending
+
+### Update Order Item Status
+PATCH {{baseUrl}}/seller/orders/1/items/1
+Content-Type: application/json
+
+{
+  "item_status": "shipped"
+}
+
+### Seller Analytics
+GET {{baseUrl}}/seller/analytics
+
+### Seller Profile
+GET {{baseUrl}}/seller/profile
+
+### Update Seller Profile
+PUT {{baseUrl}}/seller/profile
+Content-Type: application/json
+
+{
+  "store_name": "Updated Store",
+  "bio": "New bio"
+}
+
+### Seller Reviews
+GET {{baseUrl}}/seller/reviews
+
+# ============================================================
+# ADMIN (requires admin role)
+# ============================================================
+
+### Admin Overview
+GET {{baseUrl}}/admin/overview
+
+### List Users
+GET {{baseUrl}}/admin/users?page=1&limit=20&role=buyer&status=active
+
+### Update User (approve seller, suspend, etc)
+PATCH {{baseUrl}}/admin/users/1
+Content-Type: application/json
+
+{
+  "status": "active",
+  "role": "seller"
+}
+
+### Admin Products
+GET {{baseUrl}}/admin/products?page=1&limit=20&status=pending
+
+### Moderate Product
+PATCH {{baseUrl}}/admin/products/1
+Content-Type: application/json
+
+{
+  "status": "active"
+}
+
+### Admin Orders
+GET {{baseUrl}}/admin/orders?page=1&limit=20&status=pending
+
+### Override Order Status
+PATCH {{baseUrl}}/admin/orders/1
+Content-Type: application/json
+
+{
+  "status": "confirmed",
+  "payment_status": "paid"
+}
+
+### Admin Categories
+GET {{baseUrl}}/admin/categories
+
+### Create Category
+POST {{baseUrl}}/admin/categories
+Content-Type: application/json
+
+{
+  "name": "New Category",
+  "slug": "new-category",
+  "is_active": true,
+  "sort_order": 10
+}
+
+### Update Category
+PUT {{baseUrl}}/admin/categories/1
+Content-Type: application/json
+
+{
+  "name": "Updated Category"
+}
+
+### Delete Category
+DELETE {{baseUrl}}/admin/categories/1
+
+### Admin Reviews
+GET {{baseUrl}}/admin/reviews?page=1&limit=20&status=pending
+
+### Moderate Review
+PATCH {{baseUrl}}/admin/reviews/1
+Content-Type: application/json
+
+{
+  "status": "published"
+}
+
+### Admin Tickets
+GET {{baseUrl}}/admin/tickets?page=1&limit=20&status=open
+
+### Admin Reply to Ticket
+POST {{baseUrl}}/admin/tickets/1/replies
+Content-Type: application/json
+
+{
+  "body": "We are looking into this."
+}
+
+### Update Ticket Status
+PATCH {{baseUrl}}/admin/tickets/1/status
+Content-Type: application/json
+
+{
+  "status": "resolved"
+}
+
+### Admin Reports
+GET {{baseUrl}}/admin/reports?startDate=2024-01-01&endDate=2024-12-31
+
+### Admin Settings
+GET {{baseUrl}}/admin/settings
+
+### Update Setting
+PUT {{baseUrl}}/admin/settings
+Content-Type: application/json
+
+{
+  "key": "delivery_fee",
+  "value": 80
+}
+
+### Audit Logs
+GET {{baseUrl}}/admin/audit-logs?page=1&limit=50
+
+# ============================================================
+# CONTACT (public)
+# ============================================================
+
+### Send Contact Form
+POST {{baseUrl}}/contact
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "subject": "General Inquiry",
+  "body": "Hello, I have a question about..."
+}
