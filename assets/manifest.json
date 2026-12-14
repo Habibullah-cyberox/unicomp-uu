@@ -1,0 +1,176 @@
+{
+  "currency": "BDT (৳)",
+  "products": [
+    {
+      "id": "macbook-laptop",
+      "name": "MacBook Air M1 13\"",
+      "category": "Electronics",
+      "price": 85000,
+      "image": "products/macbook-laptop.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "sony-headphones",
+      "name": "Sony Headphones",
+      "category": "Accessories",
+      "price": 8500,
+      "image": "products/sony-headphones.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "programming-books",
+      "name": "Programming Book",
+      "category": "Books",
+      "price": 850,
+      "image": "products/programming-books.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "campus-backpack",
+      "name": "Campus Backpack",
+      "category": "Accessories",
+      "price": 1200,
+      "image": "products/campus-backpack.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "wireless-earbuds",
+      "name": "Wireless Earbuds",
+      "category": "Electronics",
+      "price": 2450,
+      "image": "products/wireless-earbuds.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "football",
+      "name": "Football",
+      "category": "Sports",
+      "price": 1800,
+      "image": "products/football.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "water-bottle",
+      "name": "Water Bottle",
+      "category": "Daily Essentials",
+      "price": 650,
+      "image": "products/water-bottle.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "smart-watch",
+      "name": "Smart Watch",
+      "category": "Accessories",
+      "price": 7500,
+      "image": "products/smart-watch.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "data-structures-book",
+      "name": "Data Structures & Algorithms",
+      "category": "Books & Notes",
+      "price": 750,
+      "image": "products/data-structures-book.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "casio-calculator",
+      "name": "Casio fx-991EX Scientific Calculator",
+      "category": "Electronics & Gadgets",
+      "price": 2650,
+      "image": "products/casio-calculator.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "hp-pavilion-laptop",
+      "name": "Used Laptop - HP Pavilion",
+      "category": "Electronics & Gadgets",
+      "price": 48000,
+      "image": "products/hp-pavilion-laptop.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "uu-backpack",
+      "name": "Uttara University Backpack (Official)",
+      "category": "Bags & Backpacks",
+      "price": 1650,
+      "image": "products/uu-backpack.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "uu-hoodie",
+      "name": "UU Varsity Hoodie",
+      "category": "Fashion & Accessories",
+      "price": 1890,
+      "image": "products/uu-hoodie.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "uu-water-bottle",
+      "name": "UU Water Bottle",
+      "category": "Daily Essentials",
+      "price": 690,
+      "image": "products/uu-water-bottle.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    },
+    {
+      "id": "engineering-math-books",
+      "name": "Engineering Mathematics",
+      "category": "Books & Notes",
+      "price": 920,
+      "image": "products/engineering-math-books.png",
+      "quality": "low-res ~260x150, replace with 1:1 high-res"
+    }
+  ],
+  "illustrations": {
+    "address-map-pin": "illustrations/address-map-pin.png",
+    "delivery-scooter": "illustrations/delivery-scooter.png",
+    "headset-icon": "illustrations/headset-icon.png",
+    "mobile-banking-phone": "illustrations/mobile-banking-phone.png",
+    "payment-banner-phone-shield": "illustrations/payment-banner-phone-shield.png",
+    "payment-card": "illustrations/payment-card.png",
+    "profile-cap-books": "illustrations/profile-cap-books.png",
+    "settings-gear-laptop": "illustrations/settings-gear-laptop.png",
+    "support-agent": "illustrations/support-agent.png"
+  },
+  "profilePhotos": "Uploaded by each user, seller and admin. No stock avatars in this pack.",
+  "brands": {
+    "payment": {
+      "bKash": [
+        "#E2136E"
+      ],
+      "Nagad": [
+        "#ED1C24",
+        "#F7941D"
+      ],
+      "Rocket": [
+        "#8E24D8"
+      ],
+      "Upay": [
+        "#FCC018",
+        "#0C30A8"
+      ]
+    },
+    "signIn": {
+      "Google": [
+        "#4285F4",
+        "#EA4335",
+        "#FBBC05",
+        "#34A853"
+      ],
+      "Microsoft": [
+        "#F25022",
+        "#7FBA00",
+        "#00A4EF",
+        "#FFB900"
+      ]
+    },
+    "social": {
+      "Facebook": "#1877F2",
+      "YouTube": "#FF0000",
+      "Telegram": "#26A5E4",
+      "Discord": "#5865F2"
+    },
+    "note": "Names shown as text in these colours. No logos used."
+  }
+}
